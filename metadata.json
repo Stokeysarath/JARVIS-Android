@@ -1,0 +1,6 @@
+{
+  "name": "Jarvis",
+  "description": "J.A.R.V.I.S. — Native Android personal AI assistant with voice interaction, wake-word engine, Gemini reasoning, system controls, app automation, alarms, timers, and Room memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

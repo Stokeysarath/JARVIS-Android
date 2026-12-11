@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Jarvis</string>
+    <string name="accessibility_service_label">Jarvis UI Automation</string>
+    <string name="accessibility_service_description">Allows Jarvis to read on-screen UI elements and perform user-requested taps, text entry, scrolling, and navigation inside apps such as YouTube.</string>
+    <string name="notification_channel_wakeword">Jarvis Wake-Word Service</string>
+    <string name="notification_channel_alarms">Jarvis Alarms</string>
+    <string name="notification_channel_timers">Jarvis Timers &amp; Reminders</string>
+    <string name="jarvis_core_cd">Jarvis central neural core status indicator</string>
+    <string name="jarvis_mic_cd">Activate voice command</string>
+    <string name="jarvis_stop_cd">Emergency stop all Jarvis tasks and listening</string>
+</resources>

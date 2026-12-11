@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Jarvis user profile and cloud preferences",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in Jarvis HUD"
+        },
+        "preferredWakePhrase": {
+          "type": "string",
+          "description": "Optional synced wake phrase preference"
+        },
+        "preferredModel": {
+          "type": "string",
+          "description": "Optional synced Gemini model preference"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "displayName", "createdAt"]
+    },
+    "CloudMemory": {
+      "title": "CloudMemory",
+      "description": "User-approved Jarvis memory fact synced to Cloud Firestore",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["preference", "context", "shortcut", "routine"],
+          "description": "Memory category"
+        },
+        "memoryKey": {
+          "type": "string",
+          "description": "Topic or key label"
+        },
+        "memoryValue": {
+          "type": "string",
+          "description": "Redacted memory value"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "category", "memoryKey", "memoryValue", "createdAt"]
+    },
+    "CloudReminder": {
+      "title": "CloudReminder",
+      "description": "User reminder synced to Cloud Firestore",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner"
+        },
+        "title": {
+          "type": "string",
+          "description": "Reminder title"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional reminder notes"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the reminder is completed"
+        },
+        "triggerAtMs": {
+          "type": "integer",
+          "description": "Scheduled trigger epoch milliseconds"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "title", "completed", "triggerAtMs", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated Jarvis user profile document"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/CloudMemory" },
+      "description": "Owner-isolated synced Jarvis memory facts"
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/CloudReminder" },
+      "description": "Owner-isolated synced Jarvis reminders"
+    }
+  }
+}
